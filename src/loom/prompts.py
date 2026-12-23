@@ -1,6 +1,6 @@
 import inspect
-from loom.tools import TOOL_REGISTRY
 
+from loom.tools import TOOL_REGISTRY
 
 SYSTEM_PROMPT = """
 You are a helpful coding assistant whose goal is to help complete coding tasks.
