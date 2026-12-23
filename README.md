@@ -1,8 +1,8 @@
 # Loom
 
-A minimal terminal coding agent built from scratch in Python.
+A minimal, learning-focused terminal coding agent that teaches as it builds.
 
-Loom is a lightweight, readable coding agent that strips away heavy frameworks to show how coding agents actually work under the hood: an LLM, a small set of tools, and a loop.
+Most coding agents optimize for hiding the details and writing code for you as fast as possible. **Loom** is designed for developers and students who want to *understand* both the code being written and how an AI agent works under the hood — no heavy frameworks, just an LLM, a small set of tools, and a readable loop.
 
 ## Features
 
@@ -97,6 +97,12 @@ Assistant: I have successfully edited `tests/hello.py` to print `"loom can edit 
 - [x] Core agent loop & conversation history
 - [x] Dynamic tool registry & prompt generation
 - [x] `read_file`, `list_files`, and `edit_file` tools
+
+### Learning Features (Planned)
+- [ ] **`learn` vs. `build` mode** — in `learn` mode, ask guiding questions and give hints instead of writing the whole file; switch to `build` mode to let Loom apply edits directly
+- [ ] **Narrated diffs & tool reasoning** — explain *why* a tool was chosen, what each changed line does, and key edge cases
+- [ ] **X-Ray trace view (`--trace`)** — inspect raw prompts, JSON tool calls, token growth, and stop conditions live or in `traces/`
+- [ ] **"Review my attempt" mode** — write your own solution first and have Loom read, test, and give targeted feedback without overwriting your code
 
 ### Quick Wins
 - [ ] `bash` / `run_command` tool so Loom can run tests and verify edits
