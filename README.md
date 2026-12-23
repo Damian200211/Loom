@@ -93,13 +93,26 @@ Assistant: I have successfully edited `tests/hello.py` to print `"loom can edit 
 
 ## Roadmap
 
+### Completed
 - [x] Core agent loop & conversation history
 - [x] Dynamic tool registry & prompt generation
 - [x] `read_file`, `list_files`, and `edit_file` tools
-- [ ] `bash` / shell command execution tool (with safety confirmation)
-- [ ] Session trace logging (`traces/`) for inspecting raw turn-by-turn JSON
-- [ ] Input validation & cleaner error recovery
-- [ ] Context management & conversation compaction
-- [ ] Project context files (`AGENTS.md` / skills)
+
+### Quick Wins
+- [ ] `bash` / `run_command` tool so Loom can run tests and verify edits
+- [ ] Safety confirmation prompts (`[y/n]`) before destructive edits or shell commands
+- [ ] Automatic retries on temporary API errors (e.g., `503`) and empty responses
+- [ ] Cleaner error recovery (feed bad JSON, unknown tools, or missing files back as `tool_result`)
+
+### Core Upgrades
+- [ ] Session trace logging (`traces/`) to inspect raw turn-by-turn JSON
+- [ ] Project context files (`AGENTS.md` / `LOOM.md`) auto-loaded into the system prompt
+- [ ] Context management & conversation compaction for long sessions
+- [ ] Better codebase search tools (`grep` / `glob`)
+
+### Stretch Goals
+- [ ] Native structured function calling via the SDK
 - [ ] MCP (Model Context Protocol) tool support
-- [ ] Support for additional providers (OpenAI, Anthropic, local models via Ollama)
+- [ ] Streaming output & colored file diffs in the terminal
+- [ ] Multi-provider support (OpenAI, Anthropic, local models via Ollama)
+- [ ] Subagents for isolated tasks without cluttering main history
