@@ -17,12 +17,20 @@ Loom is a lightweight, readable coding agent that strips away heavy frameworks t
 ## How It Works
 
 ```mermaid
-flowchart LR
-    U[User Prompt] --> A[Agent Loop]
-    A --> L[Gemini API]
-    L -->|tool: name args| T[Tool Registry]
-    T -->|tool_result| A
-    L -->|final reply| O[Terminal Output]
+flowchart TB
+    U["User Prompt (CLI)"] --> H["Conversation History"]
+    P["prompts.py<br/>SYSTEM_PROMPT + Tool Signatures"] --> L["Gemini API<br/>execute_llm_call()"]
+    H --> L
+    L --> D{"Contains<br/>tool: name({...})?"}
+    D -- "No" --> O["Print Final Reply"]
+    O --> U
+    D -- "Yes" --> R["TOOL_REGISTRY<br/>(tools.py)"]
+    R --> T1["read_file"]
+    R --> T2["list_files"]
+    R --> T3["edit_file"]
+    T1 & T2 & T3 --> FS["Local Filesystem"]
+    FS --> TR["tool_result(JSON)"]
+    TR --> H
 ```
 
 ## Project Structure
@@ -37,7 +45,6 @@ loom/
 │   └── prompts.py     # System prompt builder
 ├── tests/             # Sandbox folder for testing edits
 ├── traces/            # Saved JSON session traces (gitignored, planned)
-├── .env.example       # Environment variable template
 ├── pyproject.toml     # Dependencies & `loom` CLI script
 └── README.md
 ```
@@ -60,8 +67,8 @@ cd loom
 uv sync
 
 # Add your API key
-cp .env.example .env
-# Edit .env and set: GEMINI_API_KEY=your_api_key_here
+# Create a .env file in the project root with:
+# GEMINI_API_KEY=your_api_key_here
 ```
 
 ### Run
