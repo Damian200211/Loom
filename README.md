@@ -1,0 +1,98 @@
+# Loom
+
+A minimal terminal coding agent built from scratch in Python.
+
+Loom is a lightweight, readable coding agent that strips away heavy frameworks to show how coding agents actually work under the hood: an LLM, a small set of tools, and a loop.
+
+## Features
+
+- **Autonomous tool-calling loop** — chains multiple steps on its own (e.g., reads a file before editing it)
+- **Dynamic system prompt** — automatically builds tool descriptions and signatures from Python docstrings via `inspect`
+- **Built-in tools**
+  - `read_file` — read file contents
+  - `list_files` — explore directories
+  - `edit_file` — create new files or replace text inside existing files
+- **Powered by Gemini** via the `google-genai` SDK (easy to swap providers in one function: `execute_llm_call`)
+
+## How It Works
+
+```mermaid
+flowchart LR
+    U[User Prompt] --> A[Agent Loop]
+    A --> L[Gemini API]
+    L -->|tool: name args| T[Tool Registry]
+    T -->|tool_result| A
+    L -->|final reply| O[Terminal Output]
+```
+
+## Project Structure
+
+```text
+loom/
+├── src/loom/
+│   ├── __init__.py    # Package marker
+│   ├── main.py        # CLI entry point (loads .env and starts the loop)
+│   ├── agent.py       # Core loop, tool-call parser, and Gemini API call
+│   ├── tools.py       # Path resolver, file tools, and TOOL_REGISTRY
+│   └── prompts.py     # System prompt builder
+├── tests/             # Sandbox folder for testing edits
+├── traces/            # Saved JSON session traces (gitignored, planned)
+├── .env.example       # Environment variable template
+├── pyproject.toml     # Dependencies & `loom` CLI script
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.13+
+- [`uv`](https://docs.astral.sh/uv/)
+- A Gemini API key from [Google AI Studio](https://aistudio.google.com/)
+
+### Setup
+
+```bash
+git clone <your-repo-url>
+cd loom
+
+# Install dependencies
+uv sync
+
+# Add your API key
+cp .env.example .env
+# Edit .env and set: GEMINI_API_KEY=your_api_key_here
+```
+
+### Run
+
+```bash
+uv run loom
+```
+
+Press `Ctrl+C` or `Ctrl+D` to exit.
+
+## Example Session
+
+```text
+you: edit tests/hello.py to print "loom can edit files!" instead
+Assistant: tool: read_file({"filename": "tests/hello.py"})
+read_file {'filename': 'tests/hello.py'}
+/home/user/projects/loom/tests/hello.py
+Assistant: tool: edit_file({"path": "tests/hello.py", "old_str": "print(\"hello from loom\")", "new_str": "print(\"loom can edit files!\")"})
+edit_file {'path': 'tests/hello.py', 'old_str': 'print("hello from loom")', 'new_str': 'print("loom can edit files!")'}
+Assistant: I have successfully edited `tests/hello.py` to print `"loom can edit files!"`.
+```
+
+## Roadmap
+
+- [x] Core agent loop & conversation history
+- [x] Dynamic tool registry & prompt generation
+- [x] `read_file`, `list_files`, and `edit_file` tools
+- [ ] `bash` / shell command execution tool (with safety confirmation)
+- [ ] Session trace logging (`traces/`) for inspecting raw turn-by-turn JSON
+- [ ] Input validation & cleaner error recovery
+- [ ] Context management & conversation compaction
+- [ ] Project context files (`AGENTS.md` / skills)
+- [ ] MCP (Model Context Protocol) tool support
+- [ ] Support for additional providers (OpenAI, Anthropic, local models via Ollama)

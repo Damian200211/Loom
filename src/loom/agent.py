@@ -1,16 +1,14 @@
 
 import json
-import os
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from google import genai
-from google.genai import types
 
 from loom.prompts import get_full_system_prompt
 from loom.tools import TOOL_REGISTRY
 
 
-def extract_tool_invocation(text: str) -> List[Tuple[str, Dict[str, Any]]]:
+def extract_tool_invocation(text: str) -> list[tuple[str, dict[str, Any]]]:
     """Extract the tool invocation from the response."""
     invocations = []
     for raw_line in text.splitlines():
@@ -32,7 +30,7 @@ def extract_tool_invocation(text: str) -> List[Tuple[str, Dict[str, Any]]]:
 
 
 
-def execute_llm_call(conversation: List[Dict[str, str]]):
+def execute_llm_call(conversation: list[dict[str, str]]):
     """Execute a call to the LLM."""
     system_content = ""
     contents = []
